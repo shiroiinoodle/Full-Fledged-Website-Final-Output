@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Vincent de Ferrer College of Camarin INC</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* Custom Fonts (Assuming font file is present) */
+        @font-face {
+            font-family: 'Partridge';
+            src: url('Partridge.ttf');
+            font-weight: normal;
+            font-style: normal;
+        }
+        .font-partridge { font-family: 'Partridge', serif; }
+        .font-century-gothic { font-family: 'Century Gothic', Arial, sans-serif; }
+
+        /* Color Variables */
+        :root {
+            --purple: #5D3FD3; /* Violet */
+            --light-purple: #E0DAF5;
+            --blue: #1E90FF; /* Dodger Blue for contrast */
+            --white: #FFFFFF;
+            --black: #0C0C0C;
+            /* NEW GRADIENT: Violet, Blue, and secondary Purple */
+            --gradient-main: linear-gradient(45deg, var(--purple), var(--blue), #8A2BE2);
+            --gradient-button: linear-gradient(90deg, #8A2BE2 0%, #5D3FD3 50%, #1E90FF 100%);
+        }
+
+        /* General Styling */
+        body {
+            /* NEW: Subtle Gradient Background for the entire body */
+            background-image:url('https://i.pinimg.com/1200x/5a/b9/ad/5ab9ad674085f5d4550a47502a3b2f08.jpg');
+  			background-repeat: no-repeat;
+  			background-position: center center;
+  			background-size: cover;
+  			background-attachment: fixed;
+            color: var(--black);
+            font-family: 'Century Gothic', Arial, sans-serif;
+        }
+        
+        /* Master Header Styling (IMPROVED CLARITY & GLASS EFFECT) */
+        .master-header {
+            /* Simplified dark background for better text contrast */
+            background: rgba(12, 12, 12, 0.95); /* Nearly opaque dark */
+            backdrop-filter: blur(5px); /* Increased blur */
+            -webkit-backdrop-filter: blur(5px);
+            transition: background 0.5s;
+        }
+
+        /* GRADIENT TEXT STYLE & ANIMATION (Home Page Header) */
+        .text-gradient {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradient-shift 3s ease-in-out infinite alternate;
+        }
+        
+        /* KEYFRAMES FOR HOME PAGE TEXT ANIMATION */
+        @keyframes gradient-shift {
+            0% { background-position: left center; }
+            100% { background-position: right center; }
+        }
+        
+        /* ---------------------------------------------------- */
+        /* BASE GLASSMORHPISM STYLES (Header Navigation) */
+        /* ---------------------------------------------------- */
+        .navbar-custom {
+            /* FADING/GLASS effect maintained */
+            background-color: rgba(93, 63, 211, 0.7) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s;
+        }
+        
+        /* Set default link color to white for better clarity against purple glass */
+        .navbar-custom .nav-link {
+            color: var(--white) !important; 
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+        
+        .navbar-custom .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1); /* Subtle hover effect on glass */
+        }
+        
+        /* ACTIVE LINK HIGHLIGHT (Indicator) */
+        .nav-link.active-highlight {
+            /* New prominent highlight style: White solid background, Purple Text */
+            background-color: var(--white) !important; 
+            color: var(--purple) !important; 
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* Slight glow */
+            transform: scale(1.02); /* Slight lift */
+        }
+        
+        /* ---------------------------------------------------- */
+        /* HOME PAGE: ENROLL BUTTON (NEW GRADIENT LIGHT EFFECT) */
+        /* ---------------------------------------------------- */
+        .btn-glowing-hover {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background-color: var(--white);
+            color: var(--white) !important;
+            transition: color 0.4s, background-color 0.4s;
+        }
+
+        .btn-glowing-hover::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-button);
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .btn-glowing-hover:hover::before {
+            opacity: 1;
+        }
+        
+        .btn-glowing-hover::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-button);
+            z-index: -2;
+            transition: all 0.5s ease-in-out;
+            border-radius: inherit;
+        }
+
+        .btn-glowing-hover:hover::after {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        
+        /* ---------------------------------------------------- */
+        /* HOME PAGE: QUICK LINKS (HOVER EFFECT RESTORED) */
+        /* ---------------------------------------------------- */
+        .quick-link-glass {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease-in-out;
+            border-left: 5px solid var(--blue); 
+            cursor: pointer;
+        }
+        .quick-link-glass:hover {
+            background-color: var(--light-purple) !important; /* Change background color */
+            border-left: 5px solid var(--purple); /* Change border color */
+            transform: translateY(-5px); /* Lift effect */
+            box-shadow: 0 10px 20px rgba(93, 63, 211, 0.4); /* Stronger shadow */
+        }
+
+        /* ---------------------------------------------------- */
+        /* REGISTRAR: OFFICE HOURS BUTTON (HOVER EFFECT RESTORED) */
+        /* ---------------------------------------------------- */
+        .btn-morphing {
+            background: var(--purple);
+            border: none;
+            color: var(--white);
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-morphing:hover {
+            background: var(--blue);
+            transform: scale(1.02);
+            box-shadow: 0 6px 15px rgba(30, 144, 255, 0.4);
+            color: var(--white);
+        }
+        
+        /* ---------------------------------------------------- */
+        /* ADMISSION: PROCESS STEPS (DESIGN RESTORED) */
+        /* ---------------------------------------------------- */
+        .process-step {
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95); /* Near-white background */
+            border: 1px solid var(--light-purple);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 120px; /* Ensure uniform height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .process-step:hover {
+            transform: scale(1.05); /* Zoom effect on hover */
+            background: var(--light-purple); /* Color change on hover */
+            box-shadow: 0 8px 15px rgba(93, 63, 211, 0.3);
+        }
+        .process-arrow {
+            font-size: 2rem;
+            color: var(--purple);
+            line-height: 100px;
+        }
+        .process-step h4 {
+            color: var(--purple);
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .process-step p {
+            font-size: 0.75rem;
+            color: var(--black);
+            margin-bottom: 0;
+        }
+        
+        /* ---------------------------------------------------- */
+        /* ABOUT PAGE: VISION & MISSION (REMOVED BACKGROUND) */
+        /* ---------------------------------------------------- */
+        .about-intro-glass {
+            padding: 25px;
+            border-radius: 15px;
+            /* REMOVED BACKGROUND, BORDER, SHADOW */
+            background: none; 
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: none;
+            box-shadow: none;
+            color: black; /* Ensure text is white for readability */
+        }
+
+        .vision-mission-glass {
+            padding: 25px;
+            border-radius: 15px;
+            /* REMOVED BACKGROUND, BORDER, SHADOW */
+            background: none; 
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: none;
+            box-shadow: none; 
+            transition: none;
+            min-height: 200px;
+            color: var(--black) !important; /* Ensure text is white for readability */
+        }
+        
+        /* Ensures the text inside is white/light on the new dark background */
+        .vision-mission-glass p, .about-intro-glass p, .about-intro-glass h2 {
+             color: var(--black) !important;
+        }
+
+
+        /* ---------------------------------------------------- */
+        /* JOBS PAGE: SIDEBAR AND LISTINGS (DESIGN RESTORED) */
+        /* ---------------------------------------------------- */
+        .job-sidebar-glass {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.85); /* Slightly clearer glass for sidebar */
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(93, 63, 211, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .filter-link {
+            transition: all 0.2s;
+        }
+        .filter-link:hover {
+            color: var(--blue) !important;
+            background-color: var(--light-purple) !important;
+            border-radius: 5px;
+        }
+        .filter-active {
+            background-color: var(--purple) !important;
+            color: var(--white) !important;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .job-listing {
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            border-left: 5px solid var(--light-purple);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .job-listing:hover {
+            /* Stronger color change and lift effect */
+            background: var(--light-purple); 
+            border-left: 5px solid var(--purple);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(93, 63, 211, 0.2);
+        }
+        .job-listings-container-glass {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.6); /* Subtle container glass */
+        }
+        
+        /* Footer Enhancements */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 40px 0;
+            border-top: 5px solid var(--purple);
+            box-shadow: inset 0 10px 20px rgba(93, 63, 211, 0.2);
+        }
+        
+        /* The Crucial CSS: Fading effect for page transitions (STAY AS IS) */
+        .page-content {
+            display: none; 
+            opacity: 0; 
+            transition: opacity 0.5s ease-in-out; 
+        }
+        .page-content.active {
+            display: block;
+            opacity: 1; 
+        }
+        /* Registrar and Admission improvements remain as requested in the previous turn */
+        /* Registrar FAQ Styling */
+        .registrar-faq .accordion-button {
+            background-color: var(--white);
+            color: var(--black);
+            font-weight: bold;
+            border-left: 5px solid var(--blue); 
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .registrar-faq .accordion-button:not(.collapsed) {
+            background-color: var(--light-purple);
+            color: var(--purple);
+            box-shadow: none;
+            border-bottom: 1px solid var(--purple);
+            border-left: 5px solid var(--purple); 
+        }
+        .registrar-faq .accordion-body {
+            background-color: rgba(224, 218, 245, 0.5); 
+            border-bottom: 3px solid var(--blue);
+        }
+        /* Admission Policy Styling */
+        .admission-policy .accordion-item {
+            border: none;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+        }
+        .admission-policy .accordion-button {
+            background-color: var(--purple); 
+            color: var(--white);
+            font-weight: bold;
+            border-radius: 8px !important;
+            transition: all 0.3s;
+        }
+        .admission-policy .accordion-body {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-left: 5px solid var(--blue);
+        }
+        
+        /* ---------------------------------------------------- */
+        /* ONLINE PAGE: LOGIN PLATE (NEW DESIGN FOCUS) */
+        /* ---------------------------------------------------- */
+        #online-content-wrapper {
+            /* Full viewport height for optimal centering below the sticky header */
+            min-height: 80vh; /* ADJUSTED: Increased from 60vh to 80vh for better centering */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-plate {
+            position: relative; /* Crucial for pseudo-elements */
+            width: 100%;
+            max-width: 400px; /* Constrain size */
+            padding: 30px;
+            border-radius: 15px;
+            
+            /* NEW: Enhanced Glass effect (Slightly more transparent to see glow) */
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(15px); /* Stronger blur for glass */
+            -webkit-backdrop-filter: blur(15px);
+            
+            /* NEW: Gradient Border (using a common trick) */
+            border: 3px solid transparent; 
+            border-image: var(--gradient-button) 1; /* Apply gradient as border image */
+            
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            /* transform: translateY(-20px); <--- REMOVED this line to ensure perfect centering */
+            z-index: 1; /* Ensure content is above glow/border */
+        }
+
+        /* NEW: The Glowing Effect (placed behind the main element) */
+        .login-plate::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: var(--gradient-button); /* Use the gradient for the glow color */
+            z-index: -1;
+            border-radius: 20px; /* Match and slightly exceed the plate radius */
+            filter: blur(12px); /* The glowing blur effect */
+            opacity: 0.6;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* NEW: Hover to intensify the glow */
+        .login-plate:hover::after {
+            opacity: 0.9;
+            filter: blur(18px);
+        }
+        
+        .login-plate h2 {
+            color: var(--purple);
+            margin-bottom: 25px;
+        }
+
+        .btn-login {
+            /* Use the same gradient button style as the Enroll button for brand consistency */
+            background: var(--gradient-button);
+            border: none;
+            color: var(--white);
+            font-weight: bold;
+            padding: 10px 20px;
+            transition: all 0.3s;
+        }
+        .btn-login:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            color: var(--white);
+        }
+        
+        /* Input focus color to match purple theme */
+        .login-plate .form-control:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 0.25rem rgba(93, 63, 211, 0.25);
+        }
+    </style>
+</head>
+<body class="font-century-gothic">
+
+    <div class="master-header text-center py-2 text-white sticky-top" style="z-index: 1050;">
+        <h5 class="mb-0 font-partridge fw-bold d-inline-block me-3">St. Vincent de Ferrer College of Camarin INC</h5>
+        <span class="small d-inline-block"><i class="bi bi-telephone me-1"></i> (02) 8 SVFC - INC | <i class="bi bi-envelope me-1"></i> info@svfc-camarin.edu.ph</span>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top navbar-custom" style="z-index: 1040;">
+        <div class="container">
+            <a class="navbar-brand font-partridge d-lg-none" href="#home" onclick="showPage('home')">SVFC Camarin INC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+  
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active-highlight" href="#home" onclick="showPage('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" onclick="showPage('about')">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#registrar" onclick="showPage('registrar')">Registrar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#admission" onclick="showPage('admission')">Admission</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#jobs" onclick="showPage('jobs')">Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#online" onclick="showPage('online')">Online</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5" id="main-content">
+        
+        <section id="home" class="page-content active">
+            
+            <header id="home-hero" class="mb-5">
+                <div class="hero-content">
+                    <h1 class="display-3 fw-bold text-gradient">Your Future Starts Here.</h1>
+                    <p class="lead mt-3">Enroll now at St. Vincent de Ferrer College and build the foundation for your success. Empowering minds, shaping tomorrow!</p>
+                    <a href="#admission" onclick="showPage('admission')" class="btn btn-lg mt-3 fw-bold btn-glowing-hover">Enroll Today!</a>
+                </div>
+            </header>
+
+            <h2 class="font-partridge text-center mb-4 text-gradient">Quick Links & Announcements</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100 quick-link-glass" data-bs-toggle="modal" data-bs-target="#quickLinkModal" data-title="Academic Calendar" data-body="The full Academic Calendar for the current school year is available for download on our main server. Please note important dates for enrollment, holidays, and examination periods.">
+                        <div class="card-body">
+                            <h5 class="card-title font-partridge text-gradient">Academic Calendar 🗓️</h5>
+                            <p class="card-text">View all important dates for the current academic year.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 quick-link-glass" data-bs-toggle="modal" data-bs-target="#quickLinkModal" data-title="New Student Orientation" data-body="New Student Orientation will be held on August 15, 2026, at the school gymnasium. Attendance is mandatory for all freshmen and transferees. Kindly check your email for the complete program.">
+                        <div class="card-body">
+                            <h5 class="card-title font-partridge text-gradient">Orientation Schedule 🔔</h5>
+                            <p class="card-text">Mandatory schedule for all new students and transferees.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 quick-link-glass" data-bs-toggle="modal" data-bs-target="#quickLinkModal" data-title="Faculty Hiring Event" data-body="We are currently seeking passionate and qualified faculty members for our College of Business and Education departments. See the 'Jobs' section for a detailed list of available positions and application instructions.">
+                        <div class="card-body">
+                            <h5 class="card-title font-partridge text-gradient">Faculty Hiring Alert 📣</h5>
+                            <p class="card-text">Opportunities for new faculty and staff positions are open.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-content">
+            <h1 class="font-partridge text-center mb-5 text-gradient">About St. Vincent de Ferrer College</h1>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10">
+                    <div class="about-intro-glass">
+                        <h2 class="font-partridge mb-3 text-white">Why Choose SVFC?</h2>
+                        <p class="lead fw-bold mb-3">
+                            In a world that constantly changes, St. Vincent de Ferrer College of Camarin INC stands as your stable foundation for future success. We don't just educate; we forge character, inspire innovation, and guarantee an academic experience where every student is seen and supported.
+                        </p>
+                        <p class="small mb-0 text-white-50">
+                            Our commitment goes beyond the classroom: from our state-of-the-art facilities to our faculty, who are not just instructors but mentors and industry practitioners. Enroll today to join a community where your potential is not just recognized it's fully realized.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h2 class="font-partridge mb-3 text-gradient">Our Vision ✨</h2>
+                    <div class="vision-mission-glass">
+                        <p class="lead fw-bold">
+                            To be the premier educational institution in our region, recognized for excellence in research, instruction, and community engagement, ultimately producing ethical and globally competitive leaders who are catalysts for socio-economic progress.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="font-partridge mb-3 text-gradient">Our Mission 📚</h2>
+                    <div class="vision-mission-glass">
+                        <p class="lead fw-bold">
+                            We are dedicated to providing a holistic and accessible education that integrates strong moral values with cutting-edge professional competencies. We commit to fostering a culture of lifelong learning, critical thinking, and social responsibility among our students, faculty, and staff.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="font-partridge text-center mb-4 text-gradient">Recent School Activities</h2>
+            <div id="activityCarouselAbout" class="carousel slide mb-5" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#activityCarouselAbout" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#activityCarouselAbout" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#activityCarouselAbout" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner rounded shadow-lg">
+                    <div class="carousel-item active">
+                        <img src="https://i.pinimg.com/736x/9e/36/92/9e36929827c7f0c798e41206691066cf.jpg" class="d-block w-100" alt="Activity 1" style="height: 400px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5 class="font-partridge">Intramurals Day</h5>
+                            <p>Students competing in various sports events.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://i.pinimg.com/736x/53/07/2e/53072e25ec6fa21b1a980e9f93c1165b.jpg" class="d-block w-100" alt="Activity 2" style="height: 400px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5 class="font-partridge">Community Outreach</h5>
+                            <p>SVFC students giving back to the community.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://i.pinimg.com/736x/24/6c/1c/246c1cf52ef80a628c591ec4b8302152.jpg" class="d-block w-100" alt="Activity 3" style="height: 400px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5 class="font-partridge">Graduation Ceremony</h5>
+                            <p>Celebrating the success of our newest graduates.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#activityCarouselAbout" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#activityCarouselAbout" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+
+
+        <section id="registrar" class="page-content">
+ 
+            <h1 class="font-partridge text-center mb-4 text-gradient">The Registrar's Office</h1>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="lead">The Registrar's Office is the official custodian of all student academic records, responsible for managing enrollment, course registration, grading, and the graduation process.</p>
+          
+                    <p>We work to ensure the integrity and confidentiality of student data while providing essential services like transcript requests and diploma processing. We are here to support your academic journey from admission to graduation.</p>
+
+                    <button class="btn btn-lg btn-dark mb-4 btn-morphing" data-bs-toggle="modal" data-bs-target="#officeHoursModal">
+                        <span>View Office Hours 🕒</span>
+                    </button>
+
+               
+                    <h3 class="font-partridge mt-4 mb-3 text-gradient">Frequently Asked Questions (FAQ)</h3>
+                    <div class="accordion registrar-faq" id="registrarFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                    How do I request a copy of my Transcript of Records (TOR)?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#registrarFAQ">
+                                <div class="accordion-body">
+                                    To request your TOR, please fill out the official request form available at the Registrar's counter or download it from the online portal. Pay the corresponding fee at the Cashier's Office and submit the validated form to our staff. Processing time is usually 3-5 working days.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    When is the final day for dropping a course without academic penalty?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#registrarFAQ">
+                                <div class="accordion-body">
+                                    The deadline for course dropping is always indicated in the Academic Calendar. Please refer to the **Quick Links** section on the Home page or check the official bulletin board. Late withdrawals may result in a "W" (Withdrawn) or "F" (Failed) grade depending on the faculty assessment.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Can another person claim my documents for me?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#registrarFAQ">
+                                <div class="accordion-body">
+                                    Yes, but they must present a signed **Authorization Letter** from you, a photocopy of your valid ID, and their own valid ID. This is strictly enforced to protect your personal and academic records.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    What are the requirements for a change of course or shift of major?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#registrarFAQ">
+                                <div class="accordion-body">
+                                    You must secure a **Shifting Form** from the Registrar's Office. This requires signatures from your current department head, the department head of your new course, and the College Dean. Academic standing requirements may also apply.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mt-4 mt-lg-0">
+                    <h3 class="font-partridge mb-3 text-center text-gradient">Latest Announcements</h3>
+                    <div class="card mb-3 announcement-card-glass">
+                        <div class="card-body">
+                            <h5 class="card-title text-purple">Enrollment Extension</h5>
+                            <p class="card-text small">Enrollment for the 1st Semester is officially extended until the end of the month. Kindly process payments and subject enlistments immediately. See more details.</p>
+                            <p class="card-text"><small class="text-muted">Posted 3 days ago</small></p>
+                        </div>
+                    </div>
+                    <div class="card mb-3 announcement-card-glass">
+                        <div class="card-body">
+                            <h5 class="card-title text-purple">New Transcript Fee</h5>
+                            <p class="card-text small">Effective next month, the processing fee for a new Transcript of Records will be adjusted to Php 350. All requests made prior to the change will honor the old rate. See more details.</p>
+                            <p class="card-text"><small class="text-muted">Posted 1 week ago</small></p>
+                        </div>
+                    </div>
+                    <div class="card mb-3 announcement-card-glass">
+                        <div class="card-body">
+                            <h5 class="card-title text-purple">Graduation Policy Meeting</h5>
+                            <p class="card-text small">All College Deans and Department Heads are required to attend the mandatory graduation policy review meeting on Friday at 9:00 AM at the Executive Board Room. See more details.</p>
+                            <p class="card-text"><small class="text-muted">Posted 2 weeks ago</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="admission" class="page-content">
+            <h1 class="font-partridge text-center mb-4 text-gradient">Admission Office</h1>
+            <p class="lead">The Admission Office welcomes prospective students and manages the application, testing, and interview process for all academic programs at St. Vincent de Ferrer College.</p>
+            <p>We are committed to identifying students who demonstrate strong academic potential and align with the school's core values. Review the policies and process below to begin your journey!</p>
+            <hr>
+            <h2 class="font-partridge mt-4 mb-4 text-center text-gradient">The SVFC Admission Process (6 steps)</h2>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-2">
+                    <div class="process-step" data-bs-toggle="modal" data-bs-target="#processModal" data-title="Step 1: Application Form" data-body="Secure and complete the official SVFC Application Form either online or at the Admission Office. Attach a 2x2 photo and initial credentials.">
+                        <h4>1. Apply Online/On-Site ✍️</h4>
+                        <p class="small">Submit your form and initial requirements.</p>
+                    </div>
+                </div>
+                <div class="col-md-1 text-center process-arrow">→</div>
+                <div class="col-md-2">
+                    <div class="process-step" data-bs-toggle="modal" data-bs-target="#processModal" data-title="Step 2: Payment of Fee" data-body="Proceed to the Cashier's Office to pay the non-refundable Entrance Examination and Processing Fee. Keep the receipt.">
+                        <h4>2. Pay Application Fee 💸</h4>
+                        <p class="small">Settle the examination and processing fees.</p>
+                    </div>
+                </div>
+                <div class="col-md-1 text-center process-arrow">→</div>
+                <div class="col-md-2">
+                    <div class="process-step" data-bs-toggle="modal" data-bs-target="#processModal" data-title="Step 3: Entrance Examination" data-body="Present your official receipt and take the scheduled SVFC Entrance Exam at the designated testing center.">
+                        <h4>3. Take Entrance Exam 🧠</h4>
+                        <p class="small">Complete the required SVFC Entrance Test.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-2">
+                    <div class="process-step" data-bs-toggle="modal" data-bs-target="#processModal" data-title="Step 4: Interview and Assessment" data-body="Successful examinees will be scheduled for a final interview with the College Dean or Department Head. This will also include a brief assessment of your skills and fit for the program.">
+                        <h4>4. Interview & Assessment 🗣️</h4>
+                        <p class="small">A final evaluation of your application.</p>
+                    </div>
+                </div>
+                <div class="col-md-1 text-center process-arrow">→</div>
+                <div class="col-md-2">
+                    <div class="process-step" data-bs-toggle="modal" data-bs-target="#processModal" data-title="Step 5: Final Enrollment" data-body="Submit all remaining crucial requirements (TOR, good moral certificate, etc.) and complete your matriculation forms at the Registrar's Office.">
+                        <h4>5. Final Enrollment 📝</h4>
+                        <p class="small">Submit remaining requirements.</p>
+                    </div>
+                </div>
+                <div class="col-md-1 text-center process-arrow">→</div>
+                <div class="col-md-2">
+                    <div class="process-step" data-bs-toggle="modal" data-bs-target="#processModal" data-title="Step 6: Subject Enrollment" data-body="Pay your tuition and secure your schedule and subject load for the semester. Congratulations, you are now an official SVFC student!">
+                        <h4>6. Subject Enrollment 🎓</h4>
+                        <p class="small">Become an official SVFC student.</p>
+                    </div>
+                </div>
+            </div>
+            <h2 class="font-partridge mt-5 mb-3 text-gradient">Admission Policies</h2>
+            <div class="accordion admission-policy" id="admissionPolicy">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="policyOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#policyCollapseOne" aria-expanded="false" aria-controls="policyCollapseOne">
+                            Policy on Transferees
+                        </button>
+                    </h2>
+                    <div id="policyCollapseOne" class="accordion-collapse collapse" aria-labelledby="policyOne" data-bs-parent="#admissionPolicy">
+                        <div class="accordion-body">
+                            Transferees are accepted on a case-by-case basis. Applicants must have a general weighted average (GWA) of 85% or higher from their previous school, with no failing grades. Only a maximum of 50% of earned units may be credited upon evaluation.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="policyTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#policyCollapseTwo" aria-expanded="false" aria-controls="policyCollapseTwo">
+                            Policy on Academic Probation
+                        </button>
+                    </h2>
+                    <div id="policyCollapseTwo" class="accordion-collapse collapse" aria-labelledby="policyTwo" data-bs-parent="#admissionPolicy">
+                        <div class="accordion-body">
+                            Students whose GWA falls below the required minimum for two consecutive semesters will be placed on academic probation. Failure to improve will lead to required shifting of course or non-readmission.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="policyThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#policyCollapseThree" aria-expanded="false" aria-controls="policyCollapseThree">
+                            Policy on Admission Quotas
+                        </button>
+                    </h2>
+                    <div id="policyCollapseThree" class="accordion-collapse collapse" aria-labelledby="policyThree" data-bs-parent="#admissionPolicy">
+                        <div class="accordion-body">
+                            Certain degree programs (e.g., Nursing, Engineering) have limited slots. Once the quota is filled, new applicants will be placed on a waiting list or advised to choose an alternative program.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 class="font-partridge mt-5 mb-3 text-gradient">Crucial Requirements Checklist</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <button class="btn btn-outline-dark w-100 p-3" data-bs-toggle="modal" data-bs-target="#requirementsModal" data-title="Original Form 137/138" data-icon="📜" data-body="Original and photocopy of your High School or Senior High School permanent academic record (Form 137 or 138/SF9). This must be properly authenticated.">
+                        <i class="bi bi-file-text-fill me-2"></i> Form 137/138
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-outline-dark w-100 p-3" data-bs-toggle="modal" data-bs-target="#requirementsModal" data-title="Certificate of Good Moral" data-icon="😇" data-body="An original copy of your Certificate of Good Moral Character, issued by the Guidance Counselor or Principal of your previous school.">
+                        <i class="bi bi-person-check-fill me-2"></i> Good Moral Certificate
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-outline-dark w-100 p-3" data-bs-toggle="modal" data-bs-target="#requirementsModal" data-title="NSO/PSA Birth Certificate" data-icon="👶" data-body="One (1) clear photocopy of your Birth Certificate, issued by the Philippine Statistics Authority (PSA) or former National Statistics Office (NSO).">
+                        <i class="bi bi-card-checklist me-2"></i> Birth Certificate (PSA)
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-outline-dark w-100 p-3" data-bs-toggle="modal" data-bs-target="#requirementsModal" data-title="2x2 ID Pictures" data-icon="📸" data-body="Four (4) copies of your latest 2x2 colored ID picture with a white background and name tag.">
+                        <i class="bi bi-image-fill me-2"></i> 2x2 ID Pictures
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-outline-dark w-100 p-3" data-bs-toggle="modal" data-bs-target="#requirementsModal" data-title="Medical Clearance" data-icon="🏥" data-body="A duly signed Medical Certificate from a licensed physician, confirming that the student is physically and mentally fit for schooling.">
+                        <i class="bi bi-heart-pulse-fill me-2"></i> Medical Clearance
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-outline-dark w-100 p-3" data-bs-toggle="modal" data-bs-target="#requirementsModal" data-title="ESC/Voucher Certificate" data-icon="💰" data-body="For ESC and Senior High School Voucher beneficiaries, please provide the original copy of your Certificate of Eligibility.">
+                        <i class="bi bi-file-earmark-bar-graph-fill me-2"></i> ESC/Voucher Cert
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="jobs" class="page-content">
+            <h1 class="font-partridge text-center mb-4 text-gradient">Career Opportunities at SVFC</h1>
+            <p class="lead">Join our team of dedicated professionals! St. Vincent de Ferrer College offers a dynamic and supportive environment committed to academic excellence and community development.</p>
+            <p>We are always looking for passionate faculty and staff. Browse our current job openings below.</p>
+            <hr>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="sidebar sidebar-sticky-custom job-sidebar-glass mb-4">
+                        <h3 class="font-partridge mb-3 text-gradient">Refine Your Search</h3>
+                        <div class="mb-4">
+                            <h5 class="text-dark small mb-2 fw-bold">Work Setting</h5>
+                            <div class="list-group list-group-flush">
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-setting filter-active" data-filter-category="setting" data-filter-value="All">Any Setting</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-setting" data-filter-category="setting" data-filter-value="On-Site">On-Site Only</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-setting" data-filter-category="setting" data-filter-value="Hybrid">Hybrid</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-setting" data-filter-category="setting" data-filter-value="Remote">Remote Only</a>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h5 class="text-dark small mb-2 fw-bold">Employment Type</h5>
+                            <div class="list-group list-group-flush">
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-type filter-active" data-filter-category="type" data-filter-value="All">All Types</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-type" data-filter-category="type" data-filter-value="Full Time">Full Time</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-type" data-filter-category="type" data-filter-value="Part Time">Part Time</a>
+                            </div>
+                        </div>
+                        <div class="mb-0">
+                            <h5 class="text-dark small mb-2 fw-bold">Department</h5>
+                            <div class="list-group list-group-flush">
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-dept filter-active" data-filter-category="dept" data-filter-value="All">All Departments (10)</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-dept" data-filter-category="dept" data-filter-value="College of Business">College of Business (3)</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-dept" data-filter-category="dept" data-filter-value="College of Education">College of Education (2)</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-dept" data-filter-category="dept" data-filter-value="Registrar/Admin">Registrar/Admin (3)</a>
+                                <a href="#" class="list-group-item list-group-item-action filter-link filter-dept" data-filter-category="dept" data-filter-value="Maintenance/Staff">Maintenance/Staff (2)</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="job-listings-container-glass">
+                        <h3 class="font-partridge text-gradient mb-3">Available Positions</h3>
+                        <div class="job-listings-container" id="jobListings">
+                            
+                            <div class="job-listing shadow-sm" data-type="Full Time" data-setting="On-Site" data-dept="College of Business" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Full-Time Business Instructor" 
+                                data-summary="We are seeking a dynamic and experienced full-time instructor to teach core and specialized business courses, including Management and Accounting. Responsibilities include curriculum development and student mentoring." 
+                                data-reqs="Master's Degree in Business Administration or a related field;Professional teaching certification or relevant professional license (e.g., CPA);Minimum 2 years of teaching experience at the college level;Excellent communication and presentation skills.">
+                                <h5 class="text-purple fw-bold">Full-Time Business Instructor</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Full Time</span>
+                                    <span><i class="bi bi-briefcase"></i> College of Business</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Teaching core and specialized business courses (Management, Accounting)...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm" data-type="Full Time" data-setting="On-Site" data-dept="Registrar/Admin" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Dean's Executive Assistant" 
+                                data-summary="The Executive Assistant provides high-level administrative support to the College Dean, managing complex schedules, correspondence, and confidential documents. This role requires exceptional discretion and organizational skills." 
+                                data-reqs="Bachelor's Degree in Office Administration or related course;Exceptional organizational skills;Minimum 3 years experience as an Executive Secretary or Admin Officer;Proficient in MS Office Suite.">
+                                <h5 class="text-purple fw-bold">Dean's Executive Assistant</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Full Time</span>
+                                    <span><i class="bi bi-briefcase"></i> Registrar/Admin</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Providing high-level administrative support to the College Dean and managing schedules...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm" data-type="Part Time" data-setting="On-Site" data-dept="College of Education" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Part-Time Mathematics Professor" 
+                                data-summary="Teach basic and advanced college-level mathematics courses (Algebra, Calculus). Flexible hours are available." 
+                                data-reqs="Master's Degree in Mathematics or related field;Professional teaching certification (LET);Prior experience in tertiary-level instruction is preferred.">
+                                <h5 class="text-purple fw-bold">Part-Time Mathematics Professor</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Part Time</span>
+                                    <span><i class="bi bi-briefcase"></i> College of Education</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Teaching basic and advanced college-level mathematics courses with flexible hours...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm" data-type="Full Time" data-setting="On-Site" data-dept="Maintenance/Staff" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="General Custodial Staff" 
+                                data-summary="Responsible for maintaining cleanliness and orderliness of all campus facilities, classrooms, and grounds." 
+                                data-reqs="High School Diploma or equivalent;Physically fit and able to perform manual tasks;Honest, reliable, and hardworking.">
+                                <h5 class="text-purple fw-bold">General Custodial Staff</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Full Time</span>
+                                    <span><i class="bi bi-briefcase"></i> Maintenance/Staff</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Maintaining cleanliness and orderliness of all campus facilities and grounds...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm job-listing-hidden" data-type="Full Time" data-setting="On-Site" data-dept="College of Business" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Finance and Accounting Officer" 
+                                data-summary="Oversee the school's financial transactions, budgeting, and statutory compliance. Reports directly to the Head Accountant." 
+                                data-reqs="Bachelor's Degree in Accountancy;Licensed Certified Public Accountant (CPA) is required;Minimum 3 years of experience in finance or accounting;Strong proficiency in financial software and tax compliance.">
+                                <h5 class="text-purple fw-bold">Finance and Accounting Officer</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Full Time</span>
+                                    <span><i class="bi bi-briefcase"></i> College of Business</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Overseeing the school's financial transactions, budgeting, and compliance...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm job-listing-hidden" data-type="Part Time" data-setting="Hybrid" data-dept="Registrar/Admin" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Records Digitization Specialist" 
+                                data-summary="A part-time, hybrid role focused on scanning, indexing, and organizing student academic records into the new digital archive system. Attention to detail is critical." 
+                                data-reqs="High School Diploma or equivalent;Proficiency in using scanning equipment and data entry;Prior experience with document management systems is a plus;Hybrid schedule (2 days on-site, 3 days remote).">
+                                <h5 class="text-purple fw-bold">Records Digitization Specialist</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Part Time</span>
+                                    <span><i class="bi bi-briefcase"></i> Registrar/Admin</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Digitizing and managing the archives of student academic records...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm job-listing-hidden" data-type="Full Time" data-setting="On-Site" data-dept="Registrar/Admin" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Guidance Counselor" 
+                                data-summary="Provide counseling services to students regarding academic planning, personal growth, and career readiness. Must organize group guidance activities." 
+                                data-reqs="Master's Degree in Guidance Counseling;Licensed Counselor (RC);Minimum 2 years experience in a school setting;Excellent listening and interpersonal skills.">
+                                <h5 class="text-purple fw-bold">Guidance Counselor</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Full Time</span>
+                                    <span><i class="bi bi-briefcase"></i> Registrar/Admin</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Providing counseling services to students regarding academic and career planning...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm job-listing-hidden" data-type="Full Time" data-setting="Hybrid" data-dept="College of Business" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Marketing/PR Specialist" 
+                                data-summary="Develop and execute marketing strategies to promote SVFC's programs. Manage social media and official communications." 
+                                data-reqs="Bachelor's Degree in Marketing or Communications;Proven experience in digital marketing and social media management;Excellent writing and public relations skills.">
+                                <h5 class="text-purple fw-bold">Marketing/PR Specialist</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Full Time</span>
+                                    <span><i class="bi bi-briefcase"></i> College of Business</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Developing and executing marketing strategies and managing social media...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm job-listing-hidden" data-type="Full Time" data-setting="On-Site" data-dept="Maintenance/Staff" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Campus Security Officer" 
+                                data-summary="Ensure the safety and security of students, faculty, and school property. Monitor entrance and exit points." 
+                                data-reqs="High School Diploma or equivalent;Licensed Security Guard is a plus;Minimum 1 year experience in security work;Strong sense of responsibility and alertness.">
+                                <h5 class="text-purple fw-bold">Campus Security Officer</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Full Time</span>
+                                    <span><i class="bi bi-briefcase"></i> Maintenance/Staff</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Ensuring the safety and security of students...</p>
+                            </div>
+
+                            <div class="job-listing shadow-sm job-listing-hidden" data-type="Full Time" data-setting="On-Site" data-dept="College of Education" 
+                                data-bs-toggle="modal" data-bs-target="#jobDetailsModal" 
+                                data-title="Dean of College of Education" 
+                                data-summary="Provide academic leadership, managing curriculum, and faculty performance for the College of Education." 
+                                data-reqs="Doctorate Degree in Education or a related field;Licensed Professional Teacher (LPT) with a clean record;Minimum 5 years of progressive administrative experience in tertiary education;Proven track record in research and publication.">
+                                <h5 class="text-purple fw-bold">Dean of College of Education</h5>
+                                <div class="job-meta-info text-secondary">
+                                    <span><i class="bi bi-clock"></i> Full Time</span>
+                                    <span><i class="bi bi-briefcase"></i> College of Education</span>
+                                </div>
+                                <p class="small mt-2 mb-0">Provide academic leadership, managing curriculum, and faculty performance...</p>
+                            </div>
+                            
+                        </div>
+                        <div class="text-center mt-3">
+                            <button id="showMoreJobsBtn" class="btn btn-dark w-50" onclick="toggleJobDisplay()">Show 6 More Positions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="online" class="page-content">
+            <div id="online-content-wrapper">
+                <div class="login-plate text-center">
+                    <h2 class="font-partridge mb-4">Student/Faculty Portal</h2>
+                    <div class="alert alert-info" role="alert" id="loginStatusAlert">
+                        <h4 class="alert-heading small">Welcome Back!</h4>
+                        <p class="small mb-0">Please enter your credentials to access the online portal.</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="userID" class="form-label visually-hidden">ID Number</label>
+                            <input type="text" class="form-control" id="userID" placeholder="Student/Faculty ID" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userPassword" class="form-label visually-hidden">Password</label>
+                            <input type="password" class="form-control" id="userPassword" placeholder="Password" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-login btn-block">Log In</button>
+                        </div>
+                    </form>
+                    <p class="small mt-3 mb-0">
+                        <a href="#" class="text-purple text-decoration-none">Forgot Password?</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="text-center text-lg-start">
+        <div class="container p-4">
+            <div class="row">
+                <div class="col-lg-4 col-md-12 mb-4 mb-md-0">
+                    <h5 class="font-partridge text-uppercase mb-3">St. Vincent de Ferrer College</h5>
+                    <p class="small">
+                        A distinguished institution committed to academic excellence and moral formation. Visit our About page for our full mission and vision.
+                    </p>
+                </div>
+  
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5 class="font-partridge text-uppercase mb-3">Quick Links</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="#admission" onclick="showPage('admission')" class="text-white text-decoration-none small">Admission Requirements</a></li>
+                        <li><a href="#registrar" onclick="showPage('registrar')" class="text-white text-decoration-none small">Registrar Services</a></li>
+                        <li><a href="#jobs" onclick="showPage('jobs')" class="text-white text-decoration-none small">Career Opportunities</a></li>
+                        <li><a href="#" class="text-white text-decoration-none small">Data Privacy Policy</a></li>
+                    </ul>
+                </div>
+  
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5 class="font-partridge text-uppercase mb-3">Campus Hours</h5>
+                    <p class="small mb-1">
+                        General Office: Monday - Friday, 8:00 AM - 5:00 PM
+                    </p>
+                    <p class="small mb-1">
+                        Library: Monday - Saturday, 8:00 AM - 7:00 PM
+                    </p>
+                    <p class="small text-muted fst-italic mb-1">
+                        Visit the Registrar page for specific office hours.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            &copy; Bernadette A. Moises.
+        </div>
+    </footer>
+
+    <div class="modal fade" id="quickLinkModal" tabindex="-1" aria-labelledby="quickLinkModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header req-modal-header">
+                    <h5 class="modal-title" id="quickLinkModalLabel">Modal Title</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="quickLinkModalBody"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="processModal" tabindex="-1" aria-labelledby="processModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header req-modal-header">
+                    <h5 class="modal-title" id="processModalLabel">Process Step Detail</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="processModalBody"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="requirementsModal" tabindex="-1" aria-labelledby="requirementsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header req-modal-header">
+                    <h5 class="modal-title" id="requirementsModalLabel">Requirement Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="reqModalIcon" class="req-icon"></div>
+                    <div id="reqModalBody" class="req-details-box text-start small"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="officeHoursModal" tabindex="-1" aria-labelledby="officeHoursModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header req-modal-header">
+                    <h5 class="modal-title" id="officeHoursModalLabel"><i class="bi bi-clock me-2"></i>Registrar Office Hours</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Monday - Friday
+                            <span class="badge bg-purple rounded-pill">8:00 AM - 5:00 PM</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Saturday (Limited Staff)
+                            <span class="badge bg-secondary rounded-pill">8:00 AM - 12:00 PM</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Sunday
+                            <span class="badge bg-danger rounded-pill">CLOSED</span>
+                        </li>
+                    </ul>
+                    <p class="small mt-3 text-muted fst-italic">Note: Hours may vary during holiday breaks and enrollment periods.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="jobDetailsModal" tabindex="-1" aria-labelledby="jobDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header req-modal-header">
+                    <h5 class="modal-title" id="jobDetailsModalLabel">Job Position Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 class="text-purple" id="jobTitle">Job Title</h4>
+                    <hr>
+                    <p id="jobSummary" class="lead small"></p>
+                    <h5 class="mt-4 text-gradient font-partridge">Minimum Requirements:</h5>
+                    <div id="jobRequirements" class="req-details-box">
+                        <ul class="list-unstyled mb-0 small">
+                            </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-dark">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- CORE NAVIGATION/DISPLAY LOGIC ---
+
+        function showPage(pageId) {
+            // Hide all pages with fading effect
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show the requested page
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+
+            // Update active link highlight
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active-highlight');
+            });
+            const activeLink = document.querySelector(`.nav-link[href="#${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active-highlight');
+            }
+
+            // Update URL hash
+            history.pushState(null, null, `#${pageId}`);
+
+            // Run scripts specific to the page (e.g., jobs filtering)
+            if (pageId === 'jobs') {
+                 // Initialize job display on load/page change
+                updateJobListings();
+            }
+        }
+        
+        // --- JOBS PAGE FILTERING AND DISPLAY LOGIC (FIXED) ---
+        
+        // Central function to filter, apply the 4-limit, and update the button
+        function updateJobListings() {
+            const activeFilters = {};
+            document.querySelectorAll('.filter-link.filter-active').forEach(link => {
+                const category = link.getAttribute('data-filter-category');
+                const value = link.getAttribute('data-filter-value');
+                if (value !== 'All') { // Only track actual filters
+                    activeFilters[category] = value;
+                }
+            });
+
+            const allJobs = document.querySelectorAll('#jobListings .job-listing');
+            let visibleCount = 0;
+            let jobIndex = 0;
+            const button = document.getElementById('showMoreJobsBtn');
+            const isShowingAll = button.classList.contains('showing-all');
+
+
+            allJobs.forEach(job => {
+                const jobType = job.getAttribute('data-type');
+                const jobSetting = job.getAttribute('data-setting');
+                const jobDept = job.getAttribute('data-dept');
+
+                // Check if job matches ALL active filters
+                const matchesType = !activeFilters.type || jobType === activeFilters.type;
+                const matchesSetting = !activeFilters.setting || jobSetting === activeFilters.setting;
+                const matchesDept = !activeFilters.dept || jobDept === activeFilters.dept;
+                
+                if (matchesType && matchesSetting && matchesDept) {
+                    job.style.display = 'block'; // Job matches filter
+                    visibleCount++;
+                    
+                    // Apply the visibility limit only if 'Show More' is not active
+                    if (jobIndex >= 4 && !isShowingAll) {
+                        job.classList.add('job-listing-hidden');
+                        job.style.display = 'none'; // Hide if past the initial 4 limit
+                    } else {
+                        job.classList.remove('job-listing-hidden');
+                    }
+                    jobIndex++;
+                } else {
+                    job.style.display = 'none'; // Job doesn't match filter, hide it
+                    job.classList.add('job-listing-hidden'); 
+                }
+            });
+
+            // Update the Show More button text and visibility
+            const totalMatched = visibleCount;
+            const hiddenCount = totalMatched - 4;
+            
+            if (totalMatched > 4) {
+                 if (isShowingAll) {
+                     button.textContent = `Show Less Positions`;
+                 } else {
+                     button.textContent = `Show ${hiddenCount} More Position${hiddenCount !== 1 ? 's' : ''}`;
+                 }
+                 button.style.display = 'block';
+            } else {
+                button.style.display = 'none'; // Hide button if 4 or fewer jobs match the filter
+            }
+        }
+
+        // Toggle function: Fix the bug where it doesn't show all or show less correctly
+        function toggleJobDisplay() {
+            const button = document.getElementById('showMoreJobsBtn');
+            // Toggle the state class
+            button.classList.toggle('showing-all');
+            
+            // Re-run the update logic to apply the new state
+            updateJobListings();
+        }
+
+
+        // Job Filtering Logic Listener (Replaced old one)
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('filter-link')) {
+                e.preventDefault();
+                const category = e.target.getAttribute('data-filter-category');
+                
+                // Remove active from other links in the same category
+                document.querySelectorAll(`.filter-link[data-filter-category="${category}"]`).forEach(link => {
+                    link.classList.remove('filter-active');
+                });
+                // Add active to the clicked link
+                e.target.classList.add('filter-active');
+
+                // Reset "Show More" button to 'Show More' state whenever a filter is clicked
+                const button = document.getElementById('showMoreJobsBtn');
+                if (button) button.classList.remove('showing-all');
+
+                // Apply filters and limits
+                updateJobListings();
+            }
+        });
+        
+        // --- MODAL & MISC LOGIC ---
+
+        // Job Details Modal Logic
+        document.getElementById('jobDetailsModal').addEventListener('show.bs.modal', function (e) {
+            const button = e.relatedTarget;
+            const title = button.getAttribute('data-title');
+            const summary = button.getAttribute('data-summary');
+            const reqsText = button.getAttribute('data-reqs');
+            
+            document.getElementById('jobTitle').textContent = title;
+            document.getElementById('jobSummary').textContent = summary;
+            
+            const reqsList = document.getElementById('jobRequirements').querySelector('ul');
+            reqsList.innerHTML = ''; // Clear previous requirements
+            
+            // Split requirements by semicolon and create list items
+            reqsText.split(';').filter(req => req.trim() !== '').forEach(req => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="bi bi-check-circle-fill text-purple me-2"></i>${req.trim()}`;
+                reqsList.appendChild(li);
+            });
+        });
+        
+        // Quick Link Modal Logic
+        document.getElementById('quickLinkModal').addEventListener('show.bs.modal', function (e) {
+            var button = e.relatedTarget
+            this.querySelector('.modal-title').textContent = button.getAttribute('data-title');
+            this.querySelector('#quickLinkModalBody').textContent = button.getAttribute('data-body');
+        });
+
+        // Admission Process Step Detail Modal Logic
+        document.getElementById('processModal').addEventListener('show.bs.modal', function (e) {
+            var button = e.relatedTarget
+            this.querySelector('.modal-title').textContent = button.getAttribute('data-title');
+            this.querySelector('#processModalBody').textContent = button.getAttribute('data-body');
+        });
+
+        // Crucial Requirements Modal Logic
+        document.getElementById('requirementsModal').addEventListener('show.bs.modal', function (e) {
+            var button = e.relatedTarget
+            this.querySelector('.modal-title').textContent = button.getAttribute('data-title');
+            this.querySelector('#reqModalBody').textContent = button.getAttribute('data-body');
+            this.querySelector('#reqModalIcon').textContent = button.getAttribute('data-icon');
+        });
+
+        // Mock Login Validation Logic
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const userID = document.getElementById('userID').value;
+            const userPassword = document.getElementById('userPassword').value;
+            const statusAlert = document.getElementById('loginStatusAlert');
+
+            // Reset alert state
+            statusAlert.classList.remove('alert-info', 'alert-success', 'alert-danger');
+            
+            // Simple Mock Validation
+            if (userID === 'admin' && userPassword === 'password') {
+                statusAlert.classList.add('alert-success');
+                statusAlert.innerHTML = '<h4 class="alert-heading small">Success!</h4><p class="small mb-0">Redirecting to the portal dashboard...</p>';
+                // In a real application, you would redirect here
+            } else if (userID === 'student123' && userPassword === 'enroll') {
+                statusAlert.classList.add('alert-success');
+                statusAlert.innerHTML = '<h4 class="alert-heading small">Success!</h4><p class="small mb-0">Welcome, Student! Accessing your academic record...</p>3';
+            } else {
+                statusAlert.classList.add('alert-danger');
+                statusAlert.innerHTML = '<h4 class="alert-heading small">Login Failed!</h4><p class="small mb-0">Invalid ID or Password. Please try again.</p>';
+            }
+        });
+        
+        // Run initialization scripts for the *initial* page load
+        const initialHash = window.location.hash;
+        if (initialHash) {
+            showPage(initialHash.substring(1));
+        } else {
+             // For the first load, initialize to home 
+             document.addEventListener('DOMContentLoaded', () => {
+                 showPage('home'); 
+             });
+        }
+    </script>
+</body>
+</html>
